@@ -1,0 +1,29 @@
+GET /api/bookings?owner=Nam
+HTTP 200
+[
+  {
+    "id": 2,
+    "roomId": 3,
+    "roomName": "Phòng Mai",
+    "owner": "Nam",
+    "title": "Demo cho khách",
+    "date": "2026-12-15",
+    "startTime": "14:00",
+    "endTime": "15:30"
+  }
+]
+
+=> Số lịch còn hiện: 1; id: 2
+=> Có id 1 (lịch vừa hủy) trong danh sách không? KHÔNG
+
+PATCH /api/bookings/1/cancel (hủy lại lần 2)
+HTTP 404
+{"error":"Không tìm thấy"}
+
+POST /api/bookings (đúng phòng/ngày/giờ của lịch đã hủy)
+HTTP 201
+{"ok":true}
+
+=> Sau khi đặt lại, id lịch của Nam: 4, 2
+
+=> Tổng số lịch đang hiện trên API (chưa hủy): 3; id: 4, 3, 2
